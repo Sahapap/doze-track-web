@@ -1,0 +1,227 @@
+header { background: white; border-bottom: 1px solid #e1e7f2; }
+.bar, small, .logo, .status, .heading, .drive {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar { height: 78px; font-size: 23px; letter-spacing: -1px; }
+.bar strong span, .heading svg, .empty svg { color: #305be2; }
+.logo { background: #305be2; padding: 8px; color: white; border-radius: 13px; }
+small { margin-left: auto; font-size: 13px; letter-spacing: 0; color: #526586; }
+main { padding: 36px 0 60px; }
+.hero {
+  background: #101f50 url('/road.svg') no-repeat right center / auto 100%;
+  color: white;
+  padding: 48px 5%;
+  border-radius: 26px;
+}
+.status { font-size: 14px; font-weight: 600; color: #dae4ff; }
+.status i { width: 9px; height: 9px; background: #90baff; border-radius: 50%; box-shadow: 0 0 0 5px #ffffff16; }
+.status .live { background: #55ecbc; }
+h1 { margin: 34px 0 0; font-size: 19px; font-weight: 500; }
+.timer { font-size: clamp(46px, 7vw, 84px); font-weight: 800; line-height: 1.25; letter-spacing: -.04em; }
+.timer, .drive { font-variant-numeric: tabular-nums; }
+.hero button {
+  background: #426cff;
+  border-radius: 14px;
+  margin-top: 28px;
+  text-transform: none;
+  padding: 13px 30px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.hero button:hover { background: #3154d9; }
+p, .empty { font-size: 14px; color: #596987; }
+.heading { margin: 32px 0 16px; }
+h2 { margin: 0; font-size: 22px; }
+.heading b { background: #e1eaff; font-size: 14px; padding: 2px 10px; border-radius: 12px; }
+main .history { border-radius: 20px; border: 1px solid #dfe6f2; }
+.empty { text-align: center; padding: 36px 18px; }
+.empty strong { display: block; margin: 8px 0 4px; color: #142243; font-size: 17px; }
+.drive { padding: 20px; font-weight: 700; }
+.drive + .drive { border-top: 1px solid #e1e7f2; }
+.drive svg:last-child { margin-left: auto; }
+@media (max-width: 950px) {
+  .hero { background-image: linear-gradient(90deg,#101f50 10%,transparent 75%), url('/road.svg'); background-size: cover, 80% 100%; }
+}
+@media (max-width: 650px) {
+  .bar { height: 66px; font-size: 20px; }
+  main { padding-top: 20px; }
+  .hero {
+    background-image: linear-gradient(#101f50 45%,transparent 80%), url('/road.svg');
+    background-position: center, right bottom;
+    background-size: cover, auto 54%;
+    padding: 28px 24px 168px;
+  }
+  h1 { margin-top: 20px; }
+  .drive { font-size: 13px; padding: 14px 10px; gap: 6px; }
+  .drive svg:first-child { display: none; }
+}
+
+.trackBackground {
+  --road-width: min(100vw, 960px);
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding-bottom: calc(var(--road-width) * .31);
+  background: #0b121c;
+}
+.trackBackground::before, .trackBackground::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/image3.png') center bottom / var(--road-width) auto no-repeat;
+}
+/* Keep the road visible above long forms without repeating the logo. */
+.trackBackground::after {
+  background-position: center top;
+  height: min(100svh, calc(var(--road-width) * 1.35));
+  mask-image: linear-gradient(#0003, transparent 85%);
+}
+.trackBackground::before {
+  mask-image: linear-gradient(to top, black calc(var(--road-width) * .31), #0003 calc(var(--road-width) * .38), transparent calc(var(--road-width) * 1.52));
+}
+.trackBackground main {
+  color: white;
+}
+.trackBackground main > p, .trackBackground main > a { color: #d1e3fb; }
+.trackBackground main > a { display: inline-block; margin-top: 18px; }
+.trackBackground .heading b { color: #142243; }
+
+.survey {
+  --ink: #e6eef9;
+  --muted: #a6bbd2;
+  --line: #283a4c;
+  --blue: #85baf4;
+  --night: #0a1828;
+  color: var(--muted);
+  font: 500 15px/1.5 'Noto Sans Thai Variable', sans-serif;
+  color-scheme: dark;
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(728px, 92%); margin: auto; padding: 32px 0; }
+.mast, .spread, .actions, .mode, .control, .options, .options label, .buttons, .survey nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mast, .spread, .actions { justify-content: space-between; }
+.survey h1, .survey h2, .survey strong { color: var(--ink); }
+.survey h1 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -.8px; }
+.survey h2 { font-size: 29px; margin: 0 0 8px; line-height: 1.35; outline: none; }
+.survey h3 { font-size: 16px; margin-top: 32px; color: var(--blue); }
+.survey p { margin: 0 0 22px; color: var(--muted); font-size: 15px; }
+.survey nav { flex-wrap: wrap; gap: 6px; padding: 23px 0 14px; }
+.survey nav span { background: #263443; padding: 5px 13px; font-size: 13px; border-radius: 20px; }
+.survey nav [aria-current] { background: white; color: #1a3b65; font-weight: 700; }
+.survey .MuiLinearProgress-root { height: 6px; border-radius: 6px; background: #343e49; }
+.panel, .mode, .score { background: #141f2b; border-radius: 18px; border: 1px solid #223143; padding: 36px; }
+.survey .note { font-size: 13px; margin: 18px 0 14px; }
+.survey hr { margin: 22px 0; border: none; border-top: 1px solid var(--line); }
+.pair, .options.grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.field { display: block; min-width: 0; }
+.field + .field:not(.pair > *) { margin-top: 20px; }
+.field strong { display: block; font-size: 17px; }
+.required::after { content: ' *'; color: #ff906e; }
+.control, .options { margin-top: 10px; flex-wrap: wrap; }
+.control input, .options label, .mode {
+  font: inherit;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  background: transparent;
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.control input { width: 100%; cursor: text; min-width: 0; font-size: 16px; }
+.control :is([type=number],[type=time],[type=date]) { width: min(180px, 100%); }
+.survey input:focus-visible, .mode:hover, .options label:hover, .options label:has(:checked) {
+  border-color: var(--blue);
+  background: #1a2b42;
+}
+.options input { margin: 0; width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--blue); }
+.options.grid { gap: 8px; }
+.options.grid label { padding: 9px 12px; }
+.actions { margin-top: 16px; font-size: 14px; }
+.survey .MuiButton-root { padding: 10px 22px; font-size: 16px; }
+.survey .MuiButton-outlined { background: #141f2b; color: var(--ink); border-color: var(--line); }
+.driveLink { display: block; margin: 28px auto 0; width: fit-content; font-size: 13px; text-decoration: none; color: var(--muted); }
+.driveLink:hover { text-decoration: underline; }
+.mode { width: 100%; text-align: left; padding: 20px; margin-top: 14px; gap: 16px; }
+.mode b { background: var(--night); padding: 14px 10px; border-radius: 12px; color: #ffebba; }
+.mode strong { display: block; font-size: 18px; }
+.mode div span { color: var(--muted); }
+.mode > span { margin-left: auto; color: var(--blue); font-size: 24px; }
+.matrix { border-top: 1px dashed var(--line); padding: 14px 0; display: grid; grid-template-columns: 34% 1fr; align-items: center; gap: 12px; }
+.matrix strong { font-weight: 500; }
+.matrix .options { display: grid; margin: 0; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; align-items: stretch; }
+.matrix label { flex-direction: column; padding: 7px 3px; text-align: center; font-size: 14px; gap: 3px; line-height: 1.35; }
+.scaleValue { margin: 18px 0 8px; }
+.scaleValue b, .survey aside b { font-size: 28px; color: var(--blue); margin-right: 8px; }
+.survey [type=range] { width: 100%; accent-color: var(--blue); cursor: pointer; margin: 0; height: 32px; }
+.untouched, .survey :disabled { opacity: .45; }
+.spread { gap: 0; font-size: 13px; }
+.spread button { background: transparent; border: none; color: inherit; cursor: pointer; padding: 8px 4px; flex: 1; }
+.spread button:hover { color: white; background: var(--line); }
+.survey aside, .survey .notice, .survey [role=alert] { padding: 14px 16px; border-radius: 10px; background: #1a2b42; margin: 20px 0; color: var(--ink); }
+.survey .notice, .survey [role=alert] { background: #3b201b; color: #ffa783; }
+.score { --accent: #67dbaf; padding: 20px; }
+.score.caution { --accent: #ffae87; }
+.score strong { font-size: 18px; color: var(--muted); }
+.score b { font-size: 64px; line-height: 1.2; color: var(--ink); }
+.score em { color: var(--accent); background: #0d1824; padding: 4px 10px; border-radius: 20px; font-style: normal; }
+.score .MuiLinearProgress-root { margin: 24px 0 6px; height: 10px; background: #1a2b42; }
+.score .MuiLinearProgress-bar { background: var(--accent); }
+.score p { margin: 14px 0 0; font-size: 14px; }
+.buttons { flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .wrap { padding-top: 20px; }
+  .mast svg { width: 16%; flex-shrink: 0; }
+  .survey h1 { font-size: clamp(20px, 5.6vw, 30px); }
+  .mast span { font-size: 12px; }
+  .survey nav { padding-top: 14px; gap: 4px; }
+  .survey nav span { font-size: 11px; padding: 4px 8px; }
+  .panel { padding: 22px 16px; }
+  .survey h2 { font-size: 23px; }
+  .field strong, .mode strong { font-size: 16px; }
+  .matrix, .pair, .options.grid { grid-template-columns: minmax(0,1fr); }
+  .matrix label { font-size: 12px; }
+  .matrix .options { gap: 3px; }
+  .survey .MuiButton-root { padding: 10px 12px; font-size: 14px; }
+  .actions, .spread { font-size: 12px; }
+  .mode { padding: 12px; gap: 8px; }
+  .mode div span { font-size: 12px; }
+}
+.score .spread { position: relative; height: 20px; }
+.score .spread span { white-space: nowrap; position: absolute; transform: translateX(-50%); }
+.score .spread span:first-child { transform: none; }
+.score .spread span:last-child { transform: translateX(-100%); }
+
+.landing {
+  --road-height: max(528px, 110svh);
+  min-height: max(100svh, 480px);
+  padding: max(43svh, 206px) 0 0;
+  background: #c7c7c7 url('/image0.png') center bottom / auto var(--road-height) no-repeat;
+  text-align: center;
+}
+.welcome {
+  padding: 24px 12px 32px;
+  background: linear-gradient(#303030, #303030) center / 64px 100% no-repeat;
+}
+.welcome h1 {
+  margin: 0 0 22px;
+  color: white;
+  font-size: clamp(21px, min(7vw, 4svh), 44px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.welcome .MuiButton-root {
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #416cff;
+  color: white;
+  font-size: 17px;
+}
+.welcome .MuiButton-root:hover { background: #3055d9; }
