@@ -4,8 +4,14 @@ import { epworthScore, hoursInBed, psqiScore } from './scores'
 import { disturbances, epworth } from './data/questions'
 
 const baseline = {
-  bed: '23:00', wake: '07:00', hours: '8', latency: '15',
-  quality: '0', pills: '0', energy: '0', awake: '0',
+  bed: '23:00',
+  wake: '07:00',
+  hours: '8',
+  latency: '15',
+  quality: '0',
+  pills: '0',
+  energy: '0',
+  awake: '0',
   ...Object.fromEntries(disturbances.map((_, i) => ['sleep' + i, '0'])),
 }
 
@@ -21,10 +27,19 @@ test('time in bed supports overnight and daytime sleep', () => {
 
 test('PSQI scores all seven components from zero to 21', () => {
   assert.equal(psqiScore(baseline), 0)
-  assert.equal(psqiScore({
-    ...baseline, hours: '4', latency: '65', energy: '3', awake: '3', quality: '3', pills: '3',
-    ...Object.fromEntries(disturbances.map((_, i) => ['sleep' + i, '3'])),
-  }), 21)
+  assert.equal(
+    psqiScore({
+      ...baseline,
+      hours: '4',
+      latency: '65',
+      energy: '3',
+      awake: '3',
+      quality: '3',
+      pills: '3',
+      ...Object.fromEntries(disturbances.map((_, i) => ['sleep' + i, '3'])),
+    }),
+    21,
+  )
 })
 
 test('PSQI component boundaries and conditional cause', () => {
